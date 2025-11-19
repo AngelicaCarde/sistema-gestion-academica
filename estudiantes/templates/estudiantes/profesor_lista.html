@@ -1,0 +1,65 @@
+{% extends 'estudiantes/base.html' %}
+
+{% block title %}Lista de Profesores{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-person-badge text-primary"></i> Profesores</h1>
+    <a href="{% url 'profesor_crear' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nuevo Profesor
+    </a>
+</div>
+
+{% if profesores %}
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Especialidad</th>
+                            <th>Fecha Contratación</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for profesor in profesores %}
+                            <tr>
+                                <td>{{ profesor.nombre }}</td>
+                                <td>{{ profesor.email }}</td>
+                                <td>{{ profesor.telefono }}</td>
+                                <td>{{ profesor.especialidad }}</td>
+                                <td>{{ profesor.fecha_contratacion|date:"d/m/Y" }}</td>
+                                <td>
+                                    {% if profesor.activo %}
+                                        <span class="badge bg-success">Activo</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Inactivo</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'profesor_editar' profesor.pk %}" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'profesor_eliminar' profesor.pk %}" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No hay profesores registrados. 
+        <a href="{% url 'profesor_crear' %}">Crear el primero</a>.
+    </div>
+{% endif %}
+{% endblock %}

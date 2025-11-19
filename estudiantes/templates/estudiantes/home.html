@@ -1,0 +1,142 @@
+{% extends 'estudiantes/base.html' %}
+
+{% block title %}Inicio - Sistema de Gestión Académica{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4">
+            <i class="bi bi-mortarboard-fill text-primary"></i>
+            Bienvenido al Sistema de Gestión Académica
+        </h1>
+        <p class="lead">Administra profesores, cursos, estudiantes e inscripciones de manera eficiente.</p>
+    </div>
+</div>
+
+<!-- Estadísticas -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <i class="bi bi-person-badge fs-1"></i>
+                <h3 class="mt-2">{{ total_profesores }}</h3>
+                <p class="mb-0">Profesores Activos</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <i class="bi bi-book fs-1"></i>
+                <h3 class="mt-2">{{ total_cursos }}</h3>
+                <p class="mb-0">Cursos Disponibles</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <i class="bi bi-people fs-1"></i>
+                <h3 class="mt-2">{{ total_estudiantes }}</h3>
+                <p class="mb-0">Estudiantes Activos</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <i class="bi bi-journal-check fs-1"></i>
+                <h3 class="mt-2">{{ total_inscripciones }}</h3>
+                <p class="mb-0">Inscripciones Activas</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Accesos rápidos -->
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-3">Accesos Rápidos</h2>
+    </div>
+    
+    {% if total_profesores > 0 %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-person-badge text-primary"></i> Gestión de Profesores
+                    </h5>
+                    <p class="card-text">Administra el catálogo de profesores del sistema.</p>
+                    <a href="{% url 'profesor_lista' %}" class="btn btn-primary">Ver Profesores</a>
+                    <a href="{% url 'profesor_crear' %}" class="btn btn-outline-primary">Nuevo Profesor</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-md-6 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-exclamation-triangle text-warning"></i> No hay profesores
+                    </h5>
+                    <p class="card-text">Comienza registrando profesores en el sistema.</p>
+                    <a href="{% url 'profesor_crear' %}" class="btn btn-warning">Registrar Primer Profesor</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    
+    {% if total_cursos > 0 %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-book text-success"></i> Gestión de Cursos
+                    </h5>
+                    <p class="card-text">Administra los cursos y sus contenidos.</p>
+                    <a href="{% url 'curso_lista' %}" class="btn btn-success">Ver Cursos</a>
+                    <a href="{% url 'curso_crear' %}" class="btn btn-outline-success">Nuevo Curso</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="col-md-6 mb-3">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-exclamation-triangle text-warning"></i> No hay cursos
+                    </h5>
+                    <p class="card-text">Crea cursos para poder realizar inscripciones.</p>
+                    <a href="{% url 'curso_crear' %}" class="btn btn-warning">Crear Primer Curso</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+    
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-people text-info"></i> Gestión de Estudiantes
+                </h5>
+                <p class="card-text">Administra la información de los estudiantes.</p>
+                <a href="{% url 'estudiante_lista' %}" class="btn btn-info">Ver Estudiantes</a>
+                <a href="{% url 'estudiante_crear' %}" class="btn btn-outline-info">Nuevo Estudiante</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="bi bi-journal-check text-warning"></i> Gestión de Inscripciones
+                </h5>
+                <p class="card-text">Administra las inscripciones de estudiantes a cursos.</p>
+                <a href="{% url 'inscripcion_lista' %}" class="btn btn-warning">Ver Inscripciones</a>
+                <a href="{% url 'inscripcion_crear' %}" class="btn btn-outline-warning">Nueva Inscripción</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
